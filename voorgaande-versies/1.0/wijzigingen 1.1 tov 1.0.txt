@@ -1,0 +1,7 @@
+-	RedenUitkeringen en RedenEindeUitkering zijn toegevoegd aan concept DienstAangevraagd
+-	Einddatum van DienstAangevraagd is niet meer verplicht
+-	Betalingsblokkade.Reden heeft nu enumeratie
+-	CodeSoortVermogenscomponent heeft nu extra regel: Totaal Vermogen huishouden 
+-	WaardeVermogenscomponent heeft nu als definitie: ‘De waarde van een vermogenscomponent op het peilmoment. Deze waarde kan positief, of negatief zijn indien sprake is van schuld.’
+-	Verlaging.soort toegevoegd met als definitie: Beschrijving van de soort die is toegepast
+-	MaatregelOpUitkering.CodeRedenAfwijkingMaatregel is niet meer verplicht
