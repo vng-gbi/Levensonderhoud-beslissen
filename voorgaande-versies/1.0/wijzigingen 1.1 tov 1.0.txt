@@ -10,6 +10,6 @@
 -	Validatiepatroon voor bedragen aangepast zodat deze overeenkomen met ontologie
 - 	Telefoonnummer validatie verwijderd zodat ook buitenlandse en korte nummers gebruikt kunnen worden
 -	Title aangepast naar PW-LO-Beslissen
--	Twee vrijlatingen kunnen gekozen worden namelijk: - Normale vrijlating - 25,0% - Art. 31 lid 2n (1)  - Vrijlating medisch urenbeperkten - 15,0% - Art. 31 lid 2y (3)
+-	Twee vrijlatingen kunnen gekozen worden namelijk: - Normale vrijlating - 15,0% - Art. 31 lid 2n (1)  - Vrijlating medisch urenbeperkten - 15,0% - Art. 31 lid 2y (3)
 -	Versienummer is nu 1.1 in YAML
 

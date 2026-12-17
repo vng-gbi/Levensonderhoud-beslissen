@@ -1175,7 +1175,7 @@ components:
       SoortVrijlating:
         type: string
         enum:
-          - Normale vrijlating - 25,0% - Art. 31 lid 2n (1)
+          - Normale vrijlating - 15,0% - Art. 31 lid 2n (1)
           - Vrijlating medisch urenbeperkten - 15,0% - Art. 31 lid 2y (3)
         description: Vermindering op de totale inkomsten van een persoon volgens de nomsetting van artikel 31, lid 2n, 2r,2y Participatiewet. De keuze van het lid vormt de keuze uit de enumeratie.
     additionalProperties: false
