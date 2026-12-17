@@ -1,7 +1,7 @@
 openapi: 3.0.0
 info:
-  title: Beslissen levensonderhoud
-  version: '1'
+  title: PV-LO-Beslissen
+  version: '1.1'
   description: Opvragen van gegevens die geadministreerd moeten worden nadat een beslissing is genomen mbt een aanvraag levensonderhoud. Er worden gegevens verstrekt mbt de te leveren dienst zodat deze juist geadministreerd kan worden en de betaling gepland kan worden. Er kan geleverd worden.
   contact:
     name: Jan Brinkkemper
@@ -194,18 +194,25 @@ components:
           $ref: '#/components/schemas/RedenAanvraag'
         minItems: 0
         maxItems: 1
-              RedenUitkering: 
-         type: array
+      RedenUitkeringClient: 
+        type: array
+        items:
+          $ref: '#/components/schemas/RedenAanvraag'
+        minItems: 0
+        maxItems: 1 
+      RedenUitkeringPartner: 
+        type: array
         items:
           $ref: '#/components/schemas/RedenAanvraag'
         minItems: 0
         maxItems: 1 
       RedenEindeUitkering: 
-         type: array
+        type: array
         items:
           $ref: '#/components/schemas/RedenAanvraag'
         minItems: 0
         maxItems: 1  
+
       Betalingsblokkade:
         type: array
         items:
@@ -561,7 +568,6 @@ components:
         description: 'Het telefoon landnummer waaronder de PERSOON bereikbaar is.Norminstantie: ITU'
       Telefoonnummer:
         type: string
-        pattern: ^0[1-9][0-9]{8}$
         description: Het telefoonnummer waaronder een PERSOON bereikbaar is.
       IndicatieGeheimTelefoonnummer:
         type: string
@@ -728,7 +734,6 @@ components:
         - Ik ben gestopt met mijn eigen bedrijf
         - Ik heb een eigen bedrijf, maar onvoldoende inkomen
         description: ''
-        uniqueItems: true
     additionalProperties: false
   IngangBijstandsuitkering:
     properties:
@@ -773,7 +778,7 @@ components:
         description: De reden om te blokkeren
     additionalProperties: false
     required:
-      - Blokkadetype
+
       - Reden
   Huishouden:
     properties:
@@ -830,8 +835,8 @@ components:
           - Totaal Vermogen huishouden
         description: ''
       NogAanTeSprekenVermogen:
-        type: number
-        pattern: ^-?[0-9]((;|,|\.)[0-9]{2}|)$
+        type: string
+        pattern: ^-?[0-9]+((;|,|\\.)[0-9]{2}|)$
         description: Bij personen niet opnieuw in de bijstand komen, kan het zijn dat zij in de vorige bijstandsperiode al een deel van hun vermogen hebben moeten opeten.Per vermogenscomponent moet de bedrijfsservice Vaststelling vermogen in staat zijn het resterende bedrag pe vermogenscomponent te bepalen.
       Waardepeilingen:
         type: array
@@ -853,8 +858,8 @@ components:
           - Externe bron
         description: ''
       WaardeVermogenscomponent:
-        type: number
-        pattern: ^-?[0-9]((;|,|\.)[0-9]{2}|)$
+        type: string
+        pattern: ^-?[0-9]+((;|,|\\.)[0-9]{2}|)$
         description: 'De waarde van een vermogenscomponent op het peilmoment. Deze waarde kan positief, of negatief zijn indien sprake is van schuld.'
       BijgevoegdBewijs:
         type: string
@@ -879,8 +884,8 @@ components:
         type: string
         description: Het moment waarop de inkomsten zijn geadministreerd. Omdat er op latere momenten in de tijd correcties op de bedragen kunnen komen, is het nodig dit gegeven bij de inkomstencomponent te administreren. Dit stelt tevens in staat om tijdreizen te faciliteren.
       Inkomsten:
-        type: number
-        pattern: ^-?[0-9]((;|,|\.)[0-9]{2}|)$
+        type: string
+        pattern: ^-?[0-9]+((;|,|\\.)[0-9]{2}|)$
         description: Het geldbedrag waarop de boeking betrekking heeft geldig voor de periode in dit inkomstencomponent.
       BrutoNetto:
         type: string
@@ -948,8 +953,8 @@ components:
   Vakantiegeld:
     properties:
       Inkomsten:
-        type: number
-        pattern: ^-?[0-9]((;|,|\.)[0-9]{2}|)$
+        type: string
+        pattern: ^-?[0-9]+((;|,|\\.)[0-9]{2}|)$
         description: Het geldbedrag waarop de boeking betrekking heeft geldig voor de periode in dit inkomstencomponent.
       PeriodeStartdatum:
         type: string
@@ -966,8 +971,8 @@ components:
   Heffingskorting:
     properties:
       Inkomsten:
-        type: number
-        pattern: ^-?[0-9]((;|,|\.)[0-9]{2}|)$
+        type: string
+        pattern: ^-?[0-9]+((;|,|\\.)[0-9]{2}|)$
         description: Het geldbedrag waarop de boeking betrekking heeft geldig voor de periode in dit inkomstencomponent.
     additionalProperties: false
     required:
@@ -981,16 +986,13 @@ components:
         type: string
         description: n.t.b.
       Normbedrag:
-        type: number
-        pattern: ^-?[0-9]((;|,|\.)[0-9]{2}|)$
+        type: string
+        pattern: ^-?[0-9]+((;|,|\\.)[0-9]{2}|)$
         description: n.t.b.
       Normpercentage:
-        type: number
+        type: string
         description: n.t.b.
     additionalProperties: false
-    required:
-      - Normbedrag
-      - Normpercentage
   Verlaging:
     properties:
       PeriodeStartdatum:
@@ -1004,8 +1006,8 @@ components:
         pattern: ^-?[0-9]{1,}$
         description: De hoogte van het percentage dat moet worden toegepast op het bedrag van de leveringscomponent.
       Bedrag:
-        type: number
-        pattern: ^-?[0-9]((;|,|\.)[0-9]{2}|)$
+        type: string
+        pattern: ^-?[0-9]+((;|,|\\.)[0-9]{2}|)$
         description: De hoogte van het bedrag voor deze leveringscomponent.
       OmschrijvingAfwijking:
         type: string
@@ -1032,11 +1034,11 @@ components:
         pattern: ^(\{{0,1}([0-9a-fA-F]){8}-([0-9a-fA-F]){4}-([0-9a-fA-F]){4}-([0-9a-fA-F]){4}-([0-9a-fA-F]){12}\}{0,1})$
         description: ''
       Percentage:
-        type: number
+        type: string
         description: ''
       Bedrag:
-        type: number
-        pattern: ^-?[0-9]((;|,|\.)[0-9]{2}|)$
+        type: string
+        pattern: ^-?[0-9]+((;|,|\\.)[0-9]{2}|)$
         description: ''
       MotivatieAfwijkingMaatregel:
         type: string
@@ -1123,8 +1125,8 @@ components:
           - ziektekostenverzekering
         description: n.t.b.
       Bedrag:
-        type: number
-        pattern: ^-?[0-9]((;|,|\.)[0-9]{2}|)$
+        type: string
+        pattern: ^-?[0-9]+((;|,|\\.)[0-9]{2}|)$
         description: n.t.b.
       Fiscaal:
         type: string
@@ -1173,9 +1175,8 @@ components:
       SoortVrijlating:
         type: string
         enum:
-          - Inkomstenvrijlating 25,0% - Art. 31 lid 2n
-          - Inkomstenvrijlating 12,5% - Art. 31 lid 2r
-          - Inkomstenvrijlating 15,0% - Art. 31 lid 2y
+          - Normale vrijlating - 25,0% - Art. 31 lid 2n (1)
+          - Vrijlating medisch urenbeperkten - 15,0% - Art. 31 lid 2y (3)
         description: Vermindering op de totale inkomsten van een persoon volgens de nomsetting van artikel 31, lid 2n, 2r,2y Participatiewet. De keuze van het lid vormt de keuze uit de enumeratie.
     additionalProperties: false
     required:
@@ -1223,8 +1224,8 @@ components:
           - Overig
         description: De afgesproken periodiek, meestal een maand, waarop het afgesproken bedrag wordt afgelost.
       Bedrag:
-        type: number
-        pattern: ^-?[0-9]((;|,|\.)[0-9]{2}|)$
+        type: string
+        pattern: ^-?[0-9]+((;|,|\\.)[0-9]{2}|)$
         description: Het afgesproken bedrag, dat wordt afgelost.
       IndicatieInclusiefVakantiegeld:
         type: string
@@ -1300,7 +1301,6 @@ components:
         description: 'Een nadere aanduiding bij een buitenlands adres.Norminstantie: UGRBron: SGR 16.0Opmerking:Gebruikmaking van dit gegevenselement kan om verschillende redenen wenselijk dan wel noodzakelijk zijn. Het HUISNUMMER BUITENLAND kan ontbreken of men wil niet-uiterlijk waarneembare kenmerken, zoals toevoegingen voor nadere differentiatie achter de voordeur, vermelden.'
       PostcodeBuitenland:
         type: string
-        pattern: ^[1-9][0-9]{3} ?[a-zA-Z]{2}$
         description: 'Een door de buitenlandse postdienst vastgestelde codering voor een adres in het buitenland.Norminstantie: UGRBron: SGR 16.0Opmerking:De indeling naar staat, departement, provincie of gebiedsdeel is in de POSTCODE BUITENLAND vervat en dus overbodig geworden om apart door te geven in een gegevensuitwisseling. Indien er geen POSTCODE BUITENLAND is, kan echter de aanduiding van staat, departement, provincie of gebiedsdeel opgenomen worden in REGIONAAM BUITENLAND.'
       RegionaamBuitenland:
         type: string
